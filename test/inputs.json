@@ -1,0 +1,274 @@
+[
+  {
+    "name": "empty board",
+    "input": "|||||||||||||||",
+    "expected": {
+      "valid": true,
+      "winner": null,
+      "gameOver": false,
+      "result": "in progress"
+    }
+  },
+  {
+    "name": "x wins row 1",
+    "input": "x|x|x|x|o|o|||o|||||||",
+    "expected": {
+      "valid": true,
+      "winner": "x",
+      "gameOver": true,
+      "result": "x"
+    }
+  },
+  {
+    "name": "x wins row 4",
+    "input": "o|o|||o||||||||x|x|x|x",
+    "expected": {
+      "valid": true,
+      "winner": "x",
+      "gameOver": true,
+      "result": "x"
+    }
+  },
+  {
+    "name": "o wins row 2",
+    "input": "x|x|||o|o|o|o|x||x|||||",
+    "expected": {
+      "valid": true,
+      "winner": "o",
+      "gameOver": true,
+      "result": "o"
+    }
+  },
+  {
+    "name": "x wins column 1",
+    "input": "x|o|||x|o|||x|o|||x|||",
+    "expected": {
+      "valid": true,
+      "winner": "x",
+      "gameOver": true,
+      "result": "x"
+    }
+  },
+  {
+    "name": "o wins column 4",
+    "input": "x|x||o|x|||o|||x|o||||o",
+    "expected": {
+      "valid": true,
+      "winner": "o",
+      "gameOver": true,
+      "result": "o"
+    }
+  },
+  {
+    "name": "x wins main diagonal",
+    "input": "x|o||||x|o|||o|x|||||x",
+    "expected": {
+      "valid": true,
+      "winner": "x",
+      "gameOver": true,
+      "result": "x"
+    }
+  },
+  {
+    "name": "o wins anti-diagonal",
+    "input": "x|||o|x||o|||o|x||o||x|",
+    "expected": {
+      "valid": true,
+      "winner": "o",
+      "gameOver": true,
+      "result": "o"
+    }
+  },
+  {
+    "name": "x wins top-left 2x2",
+    "input": "x|x|o||x|x|o||o|||||||",
+    "expected": {
+      "valid": true,
+      "winner": "x",
+      "gameOver": true,
+      "result": "x"
+    }
+  },
+  {
+    "name": "x wins center 2x2",
+    "input": "o|||||x|x|o||x|x||o|||",
+    "expected": {
+      "valid": true,
+      "winner": "x",
+      "gameOver": true,
+      "result": "x"
+    }
+  },
+  {
+    "name": "o wins bottom-right 2x2",
+    "input": "x||||x||x||||o|o|x||o|o",
+    "expected": {
+      "valid": true,
+      "winner": "o",
+      "gameOver": true,
+      "result": "o"
+    }
+  },
+  {
+    "name": "x wins four corners",
+    "input": "x|o||x|o|||||o|||x|||x",
+    "expected": {
+      "valid": true,
+      "winner": "x",
+      "gameOver": true,
+      "result": "x"
+    }
+  },
+  {
+    "name": "o wins four corners",
+    "input": "o|x||o|x|||||x||x|o|||o",
+    "expected": {
+      "valid": true,
+      "winner": "o",
+      "gameOver": true,
+      "result": "o"
+    }
+  },
+  {
+    "name": "full board, o wins",
+    "input": "o|o|o|o|x|x|o|x|x|o|x|x|o|x|x|o",
+    "expected": {
+      "valid": true,
+      "winner": "o",
+      "gameOver": true,
+      "result": "o"
+    }
+  },
+  {
+    "name": "draw, full board",
+    "input": "x|o|x|x|x|x|x|o|o|o|x|o|x|o|o|o",
+    "expected": {
+      "valid": true,
+      "winner": null,
+      "gameOver": true,
+      "result": "draw"
+    }
+  },
+  {
+    "name": "in progress, no winner",
+    "input": "x|o||||x|||||o|||||",
+    "expected": {
+      "valid": true,
+      "winner": null,
+      "gameOver": false,
+      "result": "in progress"
+    }
+  },
+  {
+    "name": "three in a row only",
+    "input": "x|x|x||o|o||||||||||",
+    "expected": {
+      "valid": true,
+      "winner": null,
+      "gameOver": false,
+      "result": "in progress"
+    }
+  },
+  {
+    "name": "uppercase input",
+    "input": "X|X|X|X|O|O|||O|||||||",
+    "expected": {
+      "valid": true,
+      "winner": "x",
+      "gameOver": true,
+      "result": "x"
+    }
+  },
+  {
+    "name": "mixed case input",
+    "input": "X|o|X|o|||x||O|||||||",
+    "expected": {
+      "valid": true,
+      "winner": null,
+      "gameOver": false,
+      "result": "in progress"
+    }
+  },
+  {
+    "name": "too few cells",
+    "input": "x|o|x|o|x|o|x|o|x|o|x|o|x|o|x",
+    "expected": {
+      "valid": false,
+      "reason": "cell count"
+    }
+  },
+  {
+    "name": "too many cells",
+    "input": "x|o|x|o|x|o|x|o|x|o|x|o|x|o|x|o|x",
+    "expected": {
+      "valid": false,
+      "reason": "cell count"
+    }
+  },
+  {
+    "name": "empty string",
+    "input": "",
+    "expected": {
+      "valid": false,
+      "reason": "cell count"
+    }
+  },
+  {
+    "name": "invalid character",
+    "input": "x|x|a||o|o||||||||||",
+    "expected": {
+      "valid": false,
+      "reason": "invalid character"
+    }
+  },
+  {
+    "name": "whitespace cell",
+    "input": "x| |o|||||||||||||",
+    "expected": {
+      "valid": false,
+      "reason": "invalid character"
+    }
+  },
+  {
+    "name": "wrong delimiter",
+    "input": "x,o,x,o,,,,,,,,,,,,",
+    "expected": {
+      "valid": false,
+      "reason": "cell count"
+    }
+  },
+  {
+    "name": "too many x",
+    "input": "x|x|x||o|||||||||||",
+    "expected": {
+      "valid": false,
+      "reason": "turn imbalance"
+    }
+  },
+  {
+    "name": "too many o",
+    "input": "o|o|||x|||||||||||",
+    "expected": {
+      "valid": false,
+      "reason": "turn imbalance"
+    }
+  },
+  {
+    "name": "o moved first",
+    "input": "o|||||||||||||||",
+    "expected": {
+      "valid": false,
+      "reason": "turn imbalance"
+    }
+  },
+  {
+    "name": "both players win (unreachable)",
+    "input": "x|x|x|x|o|o|o|o|x||||o|||",
+    "expected": {
+      "valid": true,
+      "winner": "both",
+      "gameOver": true,
+      "result": "both"
+    }
+  }
+]
